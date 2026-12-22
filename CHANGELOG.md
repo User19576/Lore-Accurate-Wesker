@@ -5,6 +5,11 @@ Dates: package builds for 1.0 and 0.13; first recorded playtests for 0.1–0.12.
 
 ## Unreleased
 
+### Changed
+
+- Clarified [Fluffy installation](README.md#install-with-fluffy-mod-manager), edition switching and REFramework settings.
+- Consolidated contributor instructions in [AGENTS.md](AGENTS.md). Local planning files stay out of Git.
+
 ## [1.0] - 2026-12-22
 
 Both editions playtested in Mercenaries. [Long dashes can still miss](docs/KNOWN_BUGS.md#bug-002--melee-may-miss-after-a-long-dash).
@@ -111,7 +116,7 @@ Both editions playtested in Mercenaries. [Long dashes can still miss](docs/KNOWN
 - Override limited to Wesker. Switching characters disabled it.
 
 [1.0]: README.md#install-with-fluffy-mod-manager
-[0.13]: docs/superpowers/specs/2026-12-21-wesker-builds-design.md
+[0.13]: docs/REFERENCE.md#v013-standard-and-debug
 [0.12]: docs/REFERENCE.md#bug-002-v012-sphere-6-trial
 [0.11]: docs/REFERENCE.md#bug-002-v011-three-sphere-trial
 [0.10]: docs/REFERENCE.md#bug-002-v010-paired-sphere-trial

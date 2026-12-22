@@ -13,3 +13,4 @@
 - [x] Playtest Standard and Debug in Mercenaries.
 - [x] Restructure codebase: `src/`, `diagnostics/`, `docs/`, local `archive/`.
 - [x] Track both release ZIPs. Keep legacy scripts and packages local.
+- [x] Update [README](README.md#install-with-fluffy-mod-manager) with Fluffy installation steps and edition settings.

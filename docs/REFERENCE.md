@@ -21,7 +21,11 @@ Both editions hook `FatalRangeUserdata.getRangeXZ`. RE4 handles targeting, input
 3. Restart. Verify 25 m persists. Disable, restart again, verify it stays off.
 4. Switch to Debug. Test with experiments off. Enable tracing. Compare **Last traced attack** with `[WNE]`.
 
-Earlier builds below use historical filenames and controls.
+## v0.13 Standard and Debug
+
+The first two Fluffy editions shipped as **Wesker Infinite Melee**. Both installed `wesker_native_eligibility_test.lua`.
+Version 1.0 renamed the script and panels. The range logic and Standard settings file stayed the same.
+When upgrading a manual install, remove the old script from `reframework/autorun/` to prevent duplicate hooks.
 
 ## Character Behavior (RE4R Mercenaries)
 
