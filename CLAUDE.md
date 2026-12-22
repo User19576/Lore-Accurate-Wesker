@@ -1,38 +1,41 @@
-# CLAUDE.md
+# Lore Accurate Wesker
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+[Project rules](AGENTS.md) · [Gameplay checks](docs/REFERENCE.md#regression-checks) · [Known bugs](docs/KNOWN_BUGS.md)
 
 ## Commands
 
-There is no build, lint, or test tooling. Nothing runs from a shell: the `.lua` files only execute embedded in RE4 Remake under REFramework, which injects the `sdk`, `re`, `imgui`, and `log` globals.
+- Build both ZIPs: `python3 build.py`.
+- Check tracked releases: `python3 tests/check.py packages/v1.0`.
+- Test a temporary build: `python3 tests/check.py`.
+- Diagnostics: `diagnostics/lore_accurate_wesker_range_dump.lua` logs type methods under `[RD]`. Remove it from autorun after probing live classes.
 
-- Test a change: copy the `.lua` file into REFramework's autorun/autoload folder (`<RE4R install>/reframework/autorun/`), launch the game, and check the "Wesker Infinite Melee" ImGui panel and the REFramework log.
-- Diagnostics: `wesker_range_dump.lua` dumps type methods to the log under the `[RD]` prefix. Load it only to probe live classes, then remove it from autorun. It is very noisy.
-- Release archives (`Wesker Infinite Melee v1.0*.zip/.rar`, `(No Mayhem) v1.0*.zip/.rar`) are generated deliverables and are stale relative to v2. Do not hand-edit them; re-archive after changing a shipped script.
+## Current source
 
-## Architecture
+`src/lore_accurate_wesker_v1.0.lua` runs as Debug. Standard strips marked Debug blocks.
+Both use native melee eligibility. Read `docs/REFERENCE.md` before behavior changes.
 
-The mod is a set of standalone REFramework Lua scripts. Each script is self-contained and no script requires another (except the shared `Hotkeys/Hotkeys` helper). Only `wesker_infinite_melee_v2.lua` (v2.15) is the current design; the other scripts are older variants kept for reference.
+## Historical scripts (local only)
 
-**Core idea (v2).** Native RE4R only allows melee at about 2–3 m because the position teleport inside `execFatalWarp` silently fails at longer range. v2 works around this by forcing the FSM into the native Fatal attack node and then, from a hook on `execFatalWarp`, teleporting Wesker to the target itself. The original function then runs for fine positioning. Read `REFERENCE.md` for the FSM path and the list of approaches that were already tried and failed before changing this logic.
+`archive/scripts/` contains legacy Lua scripts using `Hotkeys/Hotkeys`.
+`archive/packages/` holds old ZIPs and RARs. Fresh clones omit both.
 
-**Control flow in `wesker_infinite_melee_v2.lua`:**
+**Legacy v2.15:** `lore_accurate_wesker_legacy_fatal_warp_v2.15.lua` forced attacks and teleported Wesker.
 
-1. Target detection (`UpdateBehavior`, every 4th tick): reads enemies from `EnemyManager` (camera-inside refs first, then the full enemy context list) and keeps the nearest one that is alive and in a stun animation. Stun is detected by matching the current `MotionFsm2` node name against keywords (`Kneel`, `Stagger`, `BlowDown`).
-2. Input (`UpdateHID`): if a stunned target exists, Wesker is more than 3 m away, and the hotkey is pressed, set a `triggered` flag. Live distance is re-checked here because the scan runs less often.
-3. Attack (`trigger_attack`, run from `UpdateBehavior` when `triggered` is set): only starts from idle, walk, run, or aim states. It sets `AttackSignOwner` on the player context, then forces the FSM to a node from `FATAL_NODES`. The node is picked with a seeded LCG so the move varies between uses. Keep the seed as it is.
-4. Warp (`execFatalWarp` hook): reads the target from `AttackSignOwner`, and when the distance is over 2.5 m, moves Wesker to 1.2 m in front of the target and turns him to face it. The warp start and end effects are requested around the move.
+1. Target detection (`UpdateBehavior`, every 4th tick): read enemies from `EnemyManager` (camera-inside refs first, then full enemy context list), keep nearest alive one in stun animation. Stun detected by matching current `MotionFsm2` node name against keywords (`Kneel`, `Stagger`, `BlowDown`).
+2. Input (`UpdateHID`): if stunned target exists, Wesker >3 m away, and hotkey pressed, set `triggered` flag. Live distance re-checked here since scan runs less often.
+3. Attack (`trigger_attack`, run from `UpdateBehavior` when `triggered` set): only starts from idle, walk, run, or aim states. Sets `AttackSignOwner` on player context, then forces FSM to node from `FATAL_NODES`. Node picked with seeded LCG so move varies between uses. Keep seed as is.
+4. Warp (`execFatalWarp` hook): read target from `AttackSignOwner`; when distance >2.5 m, move Wesker to 1.2 m in front of target and turn him to face it. Warp start and end effects requested around move.
 
-`is_attacking` (derived from the current node name containing `ShiftH`, `Fatal`, or `BulletRush`) blocks new triggers while an attack is running.
+`is_attacking` (derived from current node name containing `ShiftH`, `Fatal`, or `BulletRush`) blocks new triggers while attack running.
 
-**Status and UI.** The `status` string, set by the attack and scan code, is shown in the ImGui panel. The hotkey is registered through `hk.setup_hotkeys` and `hk.hotkey_setter`. The version string in the UI must be bumped when behavior changes.
+**Status and UI.** `status` string, set by attack and scan code, shown in ImGui panel. Hotkey registered via `hk.setup_hotkeys` and `hk.hotkey_setter`. UI version string must be bumped when behavior changes.
 
-**Variants.** `wesker_infinite_melee.lua` is v1 with the ShiftH approach and the Mayhem path. `wesker_infinite_melee_no_mayhem.lua` is v1 without Mayhem. Both use the ShiftH direct-force method, which plays the animation but does not teleport, so new work should go into v2.
+**Variants.** `lore_accurate_wesker_legacy_shifth_mayhem_v1.0.lua` includes the Mayhem path. `lore_accurate_wesker_legacy_shifth_no_mayhem_v1.0.lua` omits it. Both force ShiftH directly: the animation plays without teleporting.
 
 ## Conventions that matter here
 
-`AGENTS.md` holds the full project rules and is authoritative. The points most likely to be missed:
+`AGENTS.md` holds full project rules, authoritative. Points most likely missed:
 
-- Wrap every managed-object call in `pcall` and check `sdk.is_managed_object` before use. An unguarded call can crash the game.
-- The `wesker_range_dump.lua` script must never be left in autorun.
-- Behavior notes and "does not work" results belong in `REFERENCE.md`. Update it when behavior logic changes.
+- Wrap every managed-object call in `pcall`, check `sdk.is_managed_object` before use. Unguarded call can crash game.
+- `diagnostics/lore_accurate_wesker_range_dump.lua` must never be left in autorun.
+- Behavior notes and "does not work" results belong in `docs/REFERENCE.md`. Update when behavior logic changes.
