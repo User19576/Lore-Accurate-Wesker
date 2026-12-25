@@ -5,6 +5,10 @@ Dates: package builds for 1.0 and 0.13; first recorded playtests for 0.1–0.12.
 
 ## Unreleased
 
+### Added
+
+- [MIT + No Claude (MITNC-1.0)](LICENSE) license in the repository and both Fluffy ZIPs.
+
 ### Changed
 
 - Clarified [Fluffy installation](README.md#install-with-fluffy-mod-manager), edition switching and REFramework settings.

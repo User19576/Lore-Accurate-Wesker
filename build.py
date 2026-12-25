@@ -37,7 +37,7 @@ def modinfo(name, version, description):
     values = {
         "name": name,
         "version": version,
-        "author": "UnseenXD",
+        "author": "User19576",
         "description": description + " Requires REFramework. Enable only one edition.",
         "screenshot": "",
     }
@@ -49,6 +49,7 @@ def modinfo(name, version, description):
 
 def build(output):
     original = SOURCE.read_bytes()
+    license_text = (ROOT / "LICENSE").read_bytes()
     source = original.decode()
     if f'local version = "{VERSION}"' not in source.splitlines():
         raise ValueError(f"{SOURCE.name} must declare version {VERSION}")
@@ -57,6 +58,7 @@ def build(output):
         name = f"Lore Accurate Wesker - {edition}"
         path = output / f"{name} v{VERSION}.zip"
         files = {
+            "LICENSE": license_text,
             "modinfo.ini": modinfo(name, VERSION, description),
             f"reframework/autorun/{SOURCE.name}": original if edition == "Debug" else standard_source(source),
         }

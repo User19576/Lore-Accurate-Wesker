@@ -11,11 +11,11 @@ Choose one edition:
 
 **The first dash usually misses.** Wesker may reach an enemy without dealing damage. Lowering the range limits those long dashes, but there isn't a confirmed safe distance. [Mayhem range is still unconfirmed](docs/KNOWN_BUGS.md#mayhem-mode--range-extension-unconfirmed).
 
-[Changelog](CHANGELOG.md) · [Known issues](docs/KNOWN_BUGS.md) · [Roadmap](ROADMAP.md)
+[Changelog](CHANGELOG.md) · [Known issues](docs/KNOWN_BUGS.md) · [Roadmap](ROADMAP.md) · [License](#license)
 
 ## Install with Fluffy Mod Manager
 
-You'll need REFramework. This version was tested with `5bae470`; it doesn't need `_ScriptCore`.
+You'll need REFramework. This version was tested with `5bae470` and has no other dependencies.
 
 1. Download the **Standard** or **Debug** ZIP from the table above.
 2. Drag and drop the ZIP into Fluffy Mod Manager (FMM). No need to extract it.
@@ -53,15 +53,21 @@ Describe whether the prompt appeared, whether Wesker reached the enemy and wheth
 
 ## Build and test
 
-Run these commands from the repo root. You'll need Python 3 and Lua 5.3+ (`lua`, `luac`).
+If you use an AI coding agent, you can instruct it to run these commands from the repo root. You'll need Python 3 and Lua 5.3+ (`lua`, `luac`). Alternatively you can just make a `.zip` or `.rar` archive yourself with your software of choice.
 
 ```sh
 python3 build.py
 python3 tests/check.py packages/v1.0
 ```
 
-The [shared source](src/lore_accurate_wesker_v1.0.lua) runs as Debug. The Standard build strips the `BEGIN DEBUG` / `END DEBUG` blocks. Each [release ZIP](packages/v1.0/) contains `modinfo.ini` from [the template](docs/modinfo.ini) and `reframework/autorun/lore_accurate_wesker_v1.0.lua`.
+The [shared source](src/lore_accurate_wesker_v1.0.lua) runs as Debug. The Standard build strips the `BEGIN DEBUG` / `END DEBUG` blocks. Each [release ZIP](packages/v1.0/) contains `LICENSE`, `modinfo.ini` from [the template](docs/modinfo.ini) and `reframework/autorun/lore_accurate_wesker_v1.0.lua`.
 
 You can also run `python3 tests/check.py` to build and test temporary ZIPs. These tests mock REFramework, so [check gameplay separately](docs/REFERENCE.md#v10-standard-and-debug).
 
 Keep `diagnostics/` out of `autorun/` during play. You don't need the local `archive/` directory to build either edition.
+
+## License
+
+Copyright © 2026 User19576. [MIT + No Claude (MITNC-1.0)](LICENSE).
+
+This source-available license grants MIT-style permissions with an exclusion for Anthropic and related parties defined in Section 2. Include `LICENSE` when redistributing the mod.

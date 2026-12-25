@@ -1,4 +1,4 @@
--- Lore Accurate Wesker | RE4 Remake Mercenaries | UnseenXD
+-- Lore Accurate Wesker | RE4 Remake Mercenaries | User19576
 local version = "1.0"
 local debug_build = false
 local offsets = {FatalKick = 0.0, FatalRoundKick = 0.0, FatalNotice = 3.0}

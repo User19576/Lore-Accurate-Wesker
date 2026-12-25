@@ -15,14 +15,15 @@ def verify(folder):
         archive = folder / f"{name} v1.0.zip"
         with zipfile.ZipFile(archive) as package:
             assert package.testzip() is None
-            assert sorted(package.namelist()) == ["modinfo.ini", SCRIPT]
+            assert sorted(package.namelist()) == ["LICENSE", "modinfo.ini", SCRIPT]
+            assert package.read("LICENSE") == (ROOT / "LICENSE").read_bytes()
             fields = package.read("modinfo.ini").decode().splitlines()
             assert [line.partition("=")[0] for line in fields] == [
                 "name", "version", "author", "description", "screenshot"
             ]
             info = dict(line.split("=", 1) for line in fields)
             assert info["name"] == name and info["version"] == "1.0"
-            assert info["author"] == "UnseenXD" and info["screenshot"] == ""
+            assert info["author"] == "User19576" and info["screenshot"] == ""
             assert "REFramework" in info["description"]
             payload = package.read(SCRIPT)
             if edition == "Standard":
